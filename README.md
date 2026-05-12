@@ -1,54 +1,28 @@
+<!-- 顶部暗色渐变横幅 + 动态微光呼吸动画<div align="center" style="background: linear-gradient(135deg,#0b101a,#121a29);padding:32px;border-radius:16px;border:1px solid #232e40;animation: breathe 6s infinite ease-in<style>@keyframes breathe{0%{box-shadow:0 0 12px #165DFF33}50%{box-shadow:0 0 28px #165DFF55}100%{box-shadow:0 0 12px #165DFF33}}<h2 align="center" style="color:#f1f5f9;margin:0;letter-spacing:4px;font-weight:600;font-size:26px">Jwt10321</h2>
+<p align="center" style="color:#94a3b8;margin:10px 0 0;letter-spacing:1.5px;font-size:14px">FINANCE | RESEARCH | QUANTITATIVE</p><p align="center" style="color:#60a5fa;margin:12px 0 0;letter-spacing:1px;font-size:13px">🔋 New Energy &amp; Macro Cycle | Multi-F</p>
+<br/><!-- 个人数据标签栏（高级状态卡片）<div align="center" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"><div style="background:#121a29;border-radius:10px;padding:14px;border:1px solid #232e40"><p style="margin:0;color:#60a5fa;font-size:18px;font-weight:bold">24H</p><p style="margin:4px 0 0;color:#94a3b8;font-size:11px">Market Track</p><div style="background:#121a29;border-radius:10px;padding:14px;border:1px solid #232e4<p style="margin:0;color:#60a5fa;font-size:18px;font-weight:bold">5+</p><p style="margin:4px 0 0;color:#94a3b8;font-size:11px">Research Model<div style="background:#121a29;border-radius:10px;padding:14px;border:1px solid #232e<p style="margin:0;color:#60a5fa;font-size:18px;font-weight:bold">Python</p><p style="margin:4px 0 0;color:#94a3b8;font-size:11px">Data Mining<div style="background:#121a29;border-radius:10px;padding:14px;border:1px solid #232e<p style="margin:0;color:#60a5fa;font-size:18px;font-weight:bold">Rational<p style="margin:4px 0 0;color:#94a3b8;font-size:11px">Invest Logic</p></div>
+<br/>
+
+<!-- 个人简介磨砂卡片<div style="background:#121a29;border-radius:12px;padding:22px;border:1px solid #232e40<h3 style="color:#60a5fa;margin:0 0 12px">▸</h3><p style="color:#cbd5e1;line-height:1.8;margin:0;font-size:14px">A finance learner focusing on fundamental industry research &amp; quantitative factor strategy. Insist on data-driven logic, build standardized investment research workflow, and keep long-term tracking of new energy industrial chain. Good at data sorting, financial modeling and strategic backtesting.</div><!-- 研究方向 + 技术栈 双栏布局 -->
+<div align="center" style="display:grid;grid-template-columns:1fr 1fr;gap:1<div style="background:#121a29;border-radius:12px;padding:20px;border:1px solid #232e<h4 style="color:#60a5fa;margin:0 0 12px</h<p style="color:#cbd5e1;margin:8px 0;font-size:14px">⚡ New Energy &amp; Energy Storage Industry Chain<p style="color:#cbd5e1;margin:8px 0;font-size:14px">📈 Multi-factor Quantitative Stock Selection</p>
+<p style="color:#cbd5e1;margin:8px 0;font-size:14px">🏛 Macro Economy &amp; Liquidity Cycle<p style="color:#cbd5e1;margin:8px 0;font-size:14px">🔎 Fundamental Analysis &amp; Valuation</div>
+<div style="background:#121a29;border-radius:12px;padding:20px;border:1px solid #232e40">
+<h4 style="color:#60a5fa;margin:0 0 12px">⚙️ Tech</h4><p style="color:#cbd5e1;margin:8px 0;font-size:14px">💻 Python | Pandas | Backtesting</p>
+<p style="color:#cbd5e1;margin:8px 0;font-size:14px">📊 Wind Terminal | Excel Advanced Model<p style="color:#cbd5e1;margin:8px 0;font-size:14px">🗄 Database | Data Cleaning<p style="color:#cbd5e1;margin:8px 0;font-size:14px">🤖 AI Tool | Research</p>
+</div<!-- 技能进度条（金融<div style="background:#121a29;border-radius:12px;padding:22px;border:1px solid #232e<h4 style="color:#60a5fa;margin:0 0 15px">📎 Skill Proficiency<p style="color:#cbd5e1;font-size:13px;margin:6px 0">Industry Research &amp<span style="float:right">88<progress value="88" max="100" style="width:100%;height:6px;border-radius:3px;background:#232e40</p>
+<p style="color:#cbd5e1;font-size:13px;margin:10px 0">Quantitative Strategy &amp; Coding<span style="float</span<progress value="75" max="100" style="width:100%;height:6px;border-radius:3px;background:#23</progress<p style="color:#cbd5e1;font-size:13px;margin:10px 0">Financial Modeling &amp; Valuation  <span style="float:right"><br<progress value="82" max="100" style="width:100%;height:6px;border-radius:3px;background:#232e40"></progress><p style="color:#cbd5e1;font-size:13px;margin:10px 0">Data Processing &amp;<span style="float:right">78%<progress value="78" max="100" style="width:100%;height:6px;border-radius:3px;background:#232e40"></progress></p>
+<br/>
+
+<!-- 工作流代码块<div style="background:#0f172a;border-radius:12px;padding:18px;border:1px solid #232e40<pre style="margin:0;color:#94a3b8;font-size:13px">Workflow = Data + Logic + Automation
+Daytime  → Industry Research &amp; Report Writing
+Nighttime→ Strategy Coding &amp; Model Backtesting
+Persistent→ Iterate Logic &amp; Polishing Details
+Motto    → Stay Rational, Respect The Market</div><!-- 金融渐变分割线 -->
 <div align="center">
-<h2 align="center" style="font-weight:600; letter-spacing:2px">Hi, I'm Jwt10321</h2>
-<p align="center" style="color:#8892b0">Finance Student | Industry Research | Quantitative Strategy</p>
-</div>
+<hr style="height:1px;background:linear-gradient(to right,transparent,#60a5fa,transparent);</div<!-- 市场跟踪板块 -->
+<div style="background:#121a29;border-radius:12px;padding:22px;border:1px solid #232e40">
+<h4 style="color:#60a5fa;margin:0 0 12px">📌 Real-time Tracking &amp; Focus<ul style="color:#cbd5e1;margin:0;padding-left:16px;line-height:1.7;font-size:14px"><li>Energy Storage | Photovoltaic | Power Equipment Industrial<li>Liquidity Changes &amp; Monetary Policy Rhythm<li>Cyclical Industry Prosperity &amp</li><li>Factor Return &amp; Quantitative Stock Selection Logic</ul</div>
 
----
-
-### 🔹 About Me
-A finance learner focusing on **fundamental research & quantitative analysis**.
-Dedicated to building a rigorous, data-driven investment research workflow.
-
-I am currently exploring:
-- Industry fundamental analysis & macro research
-- Quantitative stock selection & factor strategy
-- AI-driven investment efficiency tools
-- Automation of financial data processing
-
-### 🔹 Research Focus
-My long-term research track:
-- ⚡ New Energy & Energy Storage Industrial Chain
-- 📈 Multi-factor Quantitative Investment
-- 🖥 Python Financial Engineering & Optimization
-- 🤖 AI Empowerment for Investment Research
-
-### 🔹 Tech Stack
-<table>
-<tr>
-<td>Research Tool</td>
-<td>Wind Terminal | Excel Advanced | Database</td>
-</tr>
-<tr>
-<td>Coding Stack</td>
-<td>Python | Jupyter | Data Analysis</td>
-</tr>
-<tr>
-<td>Workflow</td>
-<td>Data + Logic + Automation</td>
-</tr>
-</table>
-
----
-
-### 🔹 Current Status
-```txt
-Daytime  : Industry Research & Report Writing
-Nighttime: Strategy Coding & Model Optimization
-Midnight : Debugging & Logical Recursion
-```
-
----
-
-<div align="center" style="padding-top:15px">
-<p style="letter-spacing:1px; color:#64ffda; font-weight:500">Research drives conviction. Data builds edge.</p>
+<!-- 底部<div align="center" style="padding:12px">
+<p style="color:#60a5fa;letter-spacing:1.5px;margin:0;font-weight:500;font-size:15px">Research drives conviction. Data builds edge.<p style="color:#64748b;font-size:12px;margin:10px 0 0">Focus on Finance | Keep Rational | Keep Progress | Long-termism</p>
 </div>
