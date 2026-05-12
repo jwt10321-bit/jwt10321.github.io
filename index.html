@@ -1,0 +1,556 @@
+金融从业者｜深色极简科技风个人主页（完整版源码）
+
+使用说明：直接全选复制，保存为 index.html，双击打开，所有中文自行修改，无需服务器、无需部署依赖，支持GitHub Pages直接上线。
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Homepage | Financial Analyst</title>
+    <!-- 引入图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', monospace;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-main: #0b101a;
+            --bg-card: #121a29;
+            --primary: #165DFF;
+            --primary-light: #4080ff;
+            --text-white: #f0f4fb;
+            --text-gray: #a0b4d2;
+            --border: #232e40;
+            --glass: rgba(18, 26, 41, 0.7);
+        }
+
+        .light-mode {
+            --bg-main: #f5f7fa;
+            --bg-card: #ffffff;
+            --primary: #165DFF;
+            --primary-light: #4080ff;
+            --text-white: #141c2c;
+            --text-gray: #556680;
+            --border: #dde3ec;
+            --glass: rgba(255,255,255,0.7);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-gray);
+            transition: 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* 科技数据流背景 */
+        .bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.25;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 999;
+        }
+
+        .logo {
+            color: var(--text-white);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        /* 明暗切换按钮 */
+        .theme-btn {
+            width: 42px;
+            height: 22px;
+            border-radius: 20px;
+            background: var(--primary);
+            border: none;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .theme-btn::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: 0.3s;
+        }
+
+        .light-mode .theme-btn::after {
+            left: 22px;
+        }
+
+        /* 大屏Banner */
+        .banner {
+            margin-top: 80px;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .banner-en {
+            font-size: 16px;
+            color: var(--primary);
+            letter-spacing: 6px;
+            margin-bottom: 12px;
+        }
+
+        .banner-name {
+            font-size: 46px;
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .banner-slogan {
+            font-size: 17px;
+            max-width: 550px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .type-text {
+            color: var(--primary-light);
+        }
+
+        /* 容器通用 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--text-white);
+            border-left: 4px solid var(--primary);
+            padding-left: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* 玻璃卡片 */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 25px;
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 22px rgba(22, 93, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        /* 时间线履历 */
+        .timeline {
+            border-left: 1px solid var(--border);
+            padding-left: 25px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            position: absolute;
+            left: -30px;
+            top: 6px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .time-title {
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .time-desc {
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        /* 技能雷达图 */
+        .radar-box {
+            width: 100%;
+            height: 360px;
+        }
+
+        /* 标签 */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(22,93,255,0.08);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--primary-light);
+        }
+
+        /* 证书卡片 */
+        .cert-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 18px;
+        }
+
+        .cert-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .cert-name {
+            color: var(--text-white);
+            font-size: 16px;
+        }
+
+        /* 研报专栏 */
+        .report-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            padding: 20px;
+        }
+
+        .report-title {
+            color: var(--text-white);
+            margin-bottom: 8px;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .visit-count {
+            color: var(--primary);
+        }
+
+        /* 适配手机 */
+        @media(max-width:768px){
+            .nav-menu {display: none;}
+            .banner-name {font-size: 32px;}
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态数据流背景 -->
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">FIN.ANALYST</div>
+        <div class="nav-menu">
+            <a href="#home">首页</a>
+            <a href="#about">个人简介</a>
+            <a href="#experience">工作履历</a>
+            <a href="#skill">专业能力</a>
+            <a href="#cert">资格证书</a>
+            <a href="#report">研究成果</a>
+            <a href="#contact">联系方式</a>
+        </div>
+        <button class="theme-btn" id="themeBtn"></button>
+    </nav>
+
+    <!-- Banner首页大屏 -->
+    <section class="banner" id="home">
+        <div class="banner-en">FINANCIAL RESEARCH & INVESTMENT</div>
+        <h1 class="banner-name">你的姓名</h1>
+        <p class="banner-slogan">深耕宏观，敬畏市场 | 专注二级市场研究、财务估值、数据分析、资产研判</p>
+        <p><span class="type-text" id="typeText"></span></p>
+    </section>
+
+    <div class="container">
+        <!-- 个人简介 -->
+        <section id="about">
+            <h2 class="section-title">个人简介</h2>
+            <div class="card">
+                <p>本人长期深耕金融二级市场，擅长行业深度研究、财务报表拆解、绝对估值与相对估值建模，具备严谨的数据思维与理性研判能力。坚持低波动、重逻辑、敬畏风险的投资研究理念，长期跟踪宏观周期、产业政策、行业景气度变化。</p>
+                <div class="tags">
+                    <span class="tag">基本面研究</span>
+                    <span class="tag">财务建模</span>
+                    <span class="tag">宏观周期</span>
+                    <span class="tag">资产配置</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工作履历时间线 -->
+        <section id="experience">
+            <h2 class="section-title">工作&教育履历</h2>
+            <div class="card timeline">
+                <div class="timeline-item">
+                    <div class="time-title">20XX.06 - 至今｜XX证券 行业研究员</div>
+                    <div class="time-desc">负责行业数据跟踪、公司财报拆解、估值模型搭建、深度研究报告撰写，梳理产业链逻辑，跟踪行业政策变动。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-title">20XX.01 - 20XX.05｜XX投资机构 投研实习生</div>
+                    <div class="time-desc">协助完成标的筛选、财务比对、行业数据库维护、周报复盘、估值测算。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-title">20XX.09 - 20XX.06｜XX大学 金融学专业</div>
+                    <div class="time-desc">主修投资学、计量经济、公司金融、衍生品定价，具备扎实金融理论基础。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专业技能雷达图 -->
+        <section id="skill">
+            <h2 class="section-title">专业能力评估</h2>
+            <div class="card">
+                <div class="radar-box" id="radarChart"></div>
+                <div style="margin-top:20px">
+                    <p style="color:var(--text-white);margin-bottom:10px">金融工具箱｜Tools</p>
+                    <div class="tags">
+                        <span class="tag">Wind</span>
+                        <span class="tag">iFind</span>
+                        <span class="tag">Excel VBA</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Bloomberg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资格证书 -->
+        <section id="cert">
+            <h2 class="section-title">资格证书</h2>
+            <div class="card cert-row">
+                <div class="cert-card">
+                    <div class="cert-name">CFA 特许金融分析师</div>
+                    <p style="font-size:13px;margin-top:6px">Level Ⅰ/Ⅱ Passed</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-name">证券从业资格</div>
+                    <p style="font-size:13px;margin-top:6px">全科通过</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-name">基金从业资格</div>
+                    <p style="font-size:13px;margin-top:6px">全科通过</p>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-name">CPA 注册会计师</div>
+                    <p style="font-size:13px;margin-top:6px">会计/财管单科通过</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 研究成果 -->
+        <section id="report">
+            <h2 class="section-title">研究成果｜Research</h2>
+            <div class="card report-row">
+                <div class="report-card">
+                    <div class="report-title">行业深度：消费行业景气度复盘</div>
+                    <p style="font-size:14px">复盘消费周期波动逻辑，拆解龙头财报，分析估值中枢变化，给出中长期配置思路。</p>
+                </div>
+                <div class="report-card">
+                    <div class="report-title">宏观专题：流动性与利率研判</div>
+                    <p style="font-size:14px">结合货币政策、社融数据、美债周期，判断国内流动性宽松节奏。</p>
+                </div>
+                <div class="report-card">
+                    <div class="report-title">估值模型：DCF绝对估值模板</div>
+                    <p style="font-size:14px">搭建标准DCF现金流模型，包含WACC测算、永续增长率测算。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact">
+            <h2 class="section-title">联系方式</h2>
+            <div class="card">
+                <p style="margin-bottom:12px">欢迎机构交流、同业探讨、商务合作，长期保持开放沟通。</p>
+                <div class="tags">
+                    <span class="tag">邮箱：example@mail.com</span>
+                    <span class="tag">微信：xxxxxxx</span>
+                    <span class="tag">LinkedIn：xxxxxxx</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>本站仅用于个人职业展示，所有内容仅供交流，<strong>不构成任何投资建议</strong>｜合规免责声明</p>
+        <p style="margin-top:10px">本站访问人数：<span class="visit-count" id="visitNum">000128</span></p>
+        <p style="margin-top:10px">Copyright © 2026 Financial Analyst</p>
+    </footer>
+
+    <script>
+        // 1、打字机文字
+        const typeArr = ["行业研究 Industry Research","估值建模 Valuation Modeling","量化分析 Quantitative Analysis","宏观研判 Macro Analysis"];
+        let index = 0, charIndex = 0, nowText = "";
+        const typeDom = document.getElementById("typeText");
+        function typing(){
+            const curr = typeArr[index];
+            if(charIndex < curr.length){
+                nowText += curr[charIndex];
+                charIndex++;
+                typeDom.innerText = nowText;
+                setTimeout(typing,90);
+            }else{
+                setTimeout(()=>{
+                    nowText = ""; charIndex = 0; index = (index+1)%typeArr.length;
+                    typing();
+                },2200);
+            }
+        }
+        typing();
+
+        // 2、明暗主题切换
+        const themeBtn = document.getElementById("themeBtn");
+        themeBtn.onclick = function(){
+            document.body.classList.toggle("light-mode");
+        }
+
+        // 3、雷达图
+        const radarChart = echarts.init(document.getElementById("radarChart"));
+        const radarOption = {
+            backgroundColor:"transparent",
+            radar:{
+                shape:"polygon",
+                indicator:[
+                    {name:"财务建模",max:100},
+                    {name:"行业研判",max:100},
+                    {name:"宏观分析",max:100},
+                    {name:"量化编程",max:100},
+                    {name:"风控能力",max:100},
+                    {name:"估值测算",max:100}
+                ],
+                splitNumber:5,
+                axisLine:{lineStyle:{color:"rgba(22,93,255,0.15)"}},
+                splitLine:{lineStyle:{color:"rgba(22,93,255,0.15)"}},
+                name:{color:"#a0b4d2"}
+            },
+            series:[{
+                type:"radar",
+                data:[{
+                    value:[85,88,80,72,78,83],
+                    areaStyle:{color:"rgba(22,93,255,0.18)"},
+                    lineStyle:{color:"#165DFF"},
+                    itemStyle:{color:"#165DFF"}
+                }]
+            }]
+        };
+        radarChart.setOption(radarOption);
+        window.onresize = ()=>radarChart.resize();
+
+        // 4、数据流背景画布
+        const canvas = document.getElementById("bgCanvas");
+        const ctx = canvas.getContext("2d");
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        let dots = [];
+        for(let i=0;i<120;i++){
+            dots.push({
+                x:Math.random()*w,
+                y:Math.random()*h,
+                r:Math.random()*1.2+0.2,
+                speedX:(Math.random()-0.5)*0.4,
+                speedY:(Math.random()-0.5)*0.4
+            })
+        }
+        function draw(){
+            ctx.clearRect(0,0,w,h);
+            ctx.fillStyle = "rgba(22,93,255,0.6)";
+            for(let i=0;i<dots.length;i++){
+                let d = dots[i];
+                ctx.beginPath();
+                ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+                ctx.fill();
+                d.x += d.speedX;
+                d.y += d.speedY;
+                if(d.x<0||d.x>w)d.speedX *= -1;
+                if(d.y<0||d.y>h)d.speedY *= -1;
+            }
+            // 连线
+            for(let i=0;i<dots.length;i++){
+                for(let j=i+1;j<dots.length;j++){
+                    let dx = dots[i].x-dots[j].x;
+                    let dy = dots[i].y-dots[j].y;
+                    let dist = Math.sqrt(dx*dx+dy*dy);
+                    if(dist < 120){
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(22,93,255,${0.25-dist/500})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(dots[i].x,dots[i].y);
+                        ctx.lineTo(dots[j].x,dots[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // 5、访客数字跳动
+        setInterval(()=>{
+            let num = document.getElementById("visitNum");
+            let n = parseInt(num.innerText);
+            num.innerText = String(n+1).padStart(6,"0");
+        },12000);
+    </script>
+</body>
+</html>
